@@ -1,38 +1,144 @@
-.App {
-  text-align: center;
+/* Themes */
+/* default (light theme) */
+
+:root {
+  --heading-font: "Lexend Mega", sans-serif;
+  --body-font: "Nunito", sans-serif;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+:root {
+  --primary-text-color: #1A1A1E;
+  --secondary-text-color: #4C4F64;
+  --muted-text : #7C7F92;
+  --bg-color: #FFFFFF;
+  --accent-color: #FF6B6B;
+  --navbar-bg : rgba(255, 255, 255, 0.514);
+  --input-color : black;
+  --text-hover-color : #463AB8(84, 84, 84);
+  --nav-active-color : rgba(0, 0, 0, 0.400);
+  --project-card-bg : #F7F7FA(0, 0, 0, 0.199);
+  --success : #2BBF6A;
+  --warning : #F2A93B;
+  --border : #E3E3EC;
+  --button : #5B4BDB;
+  --button-hover: #463AB8;
+  --text-area: #caceeb;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* dark theme */
+.theme-dark {
+  --primary-text-color: #F2F2F5;
+  --secondary-text-color: #C3C4CE;
+  --muted-text: #8D8F9D;
+  --text-hover-color : #594CCB(177, 177, 177);
+  --bg-color: #111;
+  --accent-color: #FF8B8B;
+  --navbar-bg : rgba(0, 0, 0, 0.54);
+  --input-color: white;
+  --nav-active-color : rgba(0, 0, 0, 0.400);
+  --border: #2A2A32;
+  --warning : #FFC259;
+  --success : #41D982;
+  --button : #7C6BEE;
+  --button-hover : #594CCB;
+  --text-area: #8D8F9D;
 }
 
-.App-header {
-  background-color: #282c34;
+section {
   min-height: 100vh;
+  padding: 2rem 0;
   display: flex;
   flex-direction: column;
+  justify-content: center; /* centers content vertically */
+}
+body{
+  background-color: var(--bg-color);
+  color: var(--primary-text-color);
+  margin: 0;
+  padding: 0;
+}
+a{
+  text-decoration: none;
+}
+/* NavBar */
+.Navbar{
+  font-family:var(--body-font);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 60px;              /* you can adjust */
+  display: flex;
+  justify-content: center;  /* center nav items */
+  gap:20px;
+  align-items: center;
+  padding: 0 40px;
+  background-color: var(--navbar-bg, rgba(255, 255, 255, 0.7)); /* theme-friendly */
+  backdrop-filter: blur(7px); /* gives glassy effect */
+  z-index: 1000;              /* keeps it above everything */
+
+}
+
+
+.nav-items {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+.nav-items li a {
+  color: var(--primary-text-color);
+  font-weight: 500;
+  position: relative;
+  text-decoration: none;
+  font-weight: 500;
+  padding-bottom: 4px;
+  transition: color 0.3s ease;
+}
+
+.nav-items li a:hover {
+  color: var(--accent-color);
+}
+
+.nav-items li a::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: #00f9ff;
+  transition: width 0.3s ease;
+}
+
+.nav-items li a.active {
+  color: var(--accent-color);
+}
+
+.nav-items li  a.active::after {
+  width: 100%;
+}
+.Themes {
+  display: flex;
   align-items: center;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--accent-bg, rgba(255, 255, 255, 0.508));
+  transition: background 0.3s ease;
+  z-index: 2000; /* make sure it's above other items */
 }
 
-.App-link {
-  color: #61dafb;
+.Themes img {
+  width: 24px;
+  height: 24px;
+  pointer-events: none; /* prevents accidental blocking */
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.Themes:hover {
+  background-color: var(--accent-color);
 }
+
+

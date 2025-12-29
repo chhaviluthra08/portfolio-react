@@ -1,0 +1,57 @@
+.window {
+  position: absolute;
+  background: var(--bg-color);
+  color: var(--text-color);
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  width: 340px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  z-index: 10;
+  cursor: grab;
+}
+
+.window:active {
+  cursor: grabbing;
+}
+
+.window-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--navbar-bg);
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.window-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot.red { background: #ff5f57; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green { background: #28c840; }
+
+.window-close {
+  border: none;
+  background: none;
+  color: var(--text-hover-color);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.window-body {
+  padding: 1rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}

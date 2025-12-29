@@ -1,0 +1,100 @@
+.about-me-section {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-color);
+  color: var(--primary-text-color);
+  padding: 2rem 1.5rem; /* tightened vertical spacing */
+  transition: background 0.3s ease;
+}
+
+/* Container Layout */
+.about-me-container {
+  max-width: 850px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+/* Text Styling */
+.intro-line {
+  font-size: 1.1rem;
+  letter-spacing: 0.02em;
+  color: var(--text-hover-color);
+  margin-bottom: 1rem;
+}
+
+.intro-line span {
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+.headline {
+  font-family: "Lexend Mega", sans-serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--primary-text-color);
+}
+
+.headline span {
+  color: var(--accent-color);
+  position: relative;
+}
+
+.headline span::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent-color);
+  border-radius: 3px;
+  opacity: 0.7;
+}
+
+.subtitle {
+  font-size: 1rem;
+  color: var(--text-hover-color);
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Card Buttons */
+.about-me-cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.about-card {
+  background: var(--navbar-bg);
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
+  color: var(--text-color);
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: "Lexend Mega", sans-serif;
+  letter-spacing: 0.02em;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.about-card:hover {
+  border-color: var(--accent-color);
+  transform: translateY(-4px);
+  box-shadow: 0 4px 15px rgba(176, 132, 255, 0.2);
+}
+
+.about-card.active {
+  background: var(--accent-color);
+  color: var(--primary-text-color);
+  box-shadow: 0 0 20px rgba(176, 132, 255, 0.4);
+}

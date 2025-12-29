@@ -1,0 +1,130 @@
+.inspiration-section {
+  background: var(--bg-color);
+  padding: 2rem 1.5rem; /* tightened from 5rem */
+  text-align: center;
+  position: relative;
+}
+
+.inspiration-title {
+  font-family: "Lexend Mega", sans-serif;
+  font-size: 1.8rem;
+  color: var(--accent-color);
+  margin-bottom: 2rem;
+  letter-spacing: 0.05em;
+}
+
+/* Masonry grid setup */
+.masonry-grid {
+  display: flex;
+  margin-left: -1rem;
+  width: auto;
+  justify-content: center;
+}
+
+.masonry-grid_column {
+  padding-left: 1rem;
+  background-clip: padding-box;
+}
+
+/* Each card smaller and tighter */
+.visual-card {
+  margin-bottom: 1rem;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.visual-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 10px;
+  transition: transform 0.4s ease, filter 0.4s ease;
+  filter: brightness(0.9);
+}
+
+/* Slightly zoom on hover */
+.visual-card:hover img {
+  transform: scale(1.03);
+  filter: brightness(1);
+}
+
+.visual-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(176, 132, 255, 0.25);
+}
+
+/* Make it feel more compact */
+@media (max-width: 900px) {
+  .inspiration-section {
+    padding: 1.5rem 1rem;
+  }
+  .inspiration-title {
+    font-size: 1.5rem;
+  }
+}
+
+/* =======================
+   Modal (image click view)
+   ======================= */
+.visual-modal {
+  position: fixed;
+  inset: 0;
+  background: var(--bg-color)(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease forwards;
+  z-index: 2000;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.visual-modal-content {
+  background: var(--navbar-bg);
+  color: var(--secondary-text-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  max-width: 480px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(176, 132, 255, 0.2);
+  transform: scale(0.95);
+  animation: popUp 0.3s ease forwards;
+}
+
+@keyframes popUp {
+  to { transform: scale(1); opacity: 1; }
+}
+
+.visual-modal-content img {
+  width: 100%;
+  border-radius: 10px;
+  margin-bottom: 1rem;
+}
+
+.visual-modal-content h3 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  color: var(--accent-color);
+  font-family: "Pacifico", cursive;
+}
+
+.visual-modal-content p {
+  font-size: 1rem;
+  color: var(--text-hover-color);
+  line-height: 1.5;
+  font-family: "Nunito", sans-serif;
+}
+
+/* Hover pointer for clickable cards */
+.visual-card {
+  cursor: pointer;
+}
+

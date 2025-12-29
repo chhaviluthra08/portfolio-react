@@ -1,0 +1,126 @@
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-box {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  border-radius: 20px;
+  padding: 2rem;
+  width: 400px;
+  max-height: 70vh;
+  overflow-y: auto;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+  animation: slideUp 0.4s ease;
+}
+
+.close-btn {
+  position: absolute;
+  top:0;
+  right:1px;
+  margin:1.5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 35px; 
+  height: 35px;
+  transition: 0.3s ease;
+}
+.close-btn:hover {
+  transform: rotate(90deg) scale(1.1);
+}
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.entry h4 {
+  margin-bottom: 0.2rem;
+  font-weight: 600;
+}
+
+.entry p {
+  opacity: 0.85;
+  font-size: 0.9rem;
+}
+.console-body {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+.console-output span {
+  display: block;
+  line-height: 1.5;
+}
+.console {
+  color: #00784a;
+  font-family: "IBM Plex Mono", monospace;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: inset 0 0 10px #00ff9d33; 
+  width: 90%;
+  max-width: 500px;
+  background: rgba(17, 17, 17, 0.7);
+  backdrop-filter: blur(10px);
+  margin: auto;
+}
+.console-output {
+  background: none;
+  color: #e0e0e0;
+  font-family: "Fira Code", monospace;
+  padding: 1.5rem;
+  border-radius: 10px;
+  overflow-y: auto;
+  max-height: 300px;
+  box-shadow: inset 0 0 10px #00ff9d33;
+  box-sizing: border-box;
+  scrollbar-gutter: stable;
+}
+.console-input {
+  display: flex;
+  align-items: center;
+  margin-top: 8px;
+  color: #00784a;
+  font-weight: 500;
+}
+.console-input input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #00784a;
+  font-family: inherit;
+  width: 100%;
+  font-size: 0.95rem;
+}
+.console-input input::placeholder {
+  color: rgba(0, 255, 157, 0.4);
+}
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.red { background: #ff5f56; margin : 1px;}
+.yellow { background: #ffbd2e; margin : 1px;}
+.green { background: #27c93f; margin : 1px;}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
